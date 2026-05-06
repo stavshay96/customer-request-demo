@@ -11,6 +11,7 @@ credentials.json
 secrets.json
 
 # Local Dataverse configuration
+README.txt
 src/CustomerRequest.WebApi/appsettings.json
 src/CustomerRequest.WebApi/appsettings.*.json
 !src/CustomerRequest.WebApi/appsettings.example.json
