@@ -1,0 +1,36 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials.json
+secrets.json
+
+# Local Dataverse configuration
+src/CustomerRequest.WebApi/appsettings.json
+src/CustomerRequest.WebApi/appsettings.*.json
+!src/CustomerRequest.WebApi/appsettings.example.json
+!src/CustomerRequest.WebApi/appsettings.Development.json
+
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+*.rsuser
+
+# OS/editor
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

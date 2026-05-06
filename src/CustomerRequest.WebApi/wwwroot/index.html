@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>פניה ללקוח</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      margin: 32px;
+      line-height: 1.5;
+      color: #222;
+      background: #fafafa;
+    }
+
+    main {
+      max-width: 560px;
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      font: inherit;
+      border: 1px solid #b8b8b8;
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 20px;
+      cursor: pointer;
+      border-color: #222;
+      background: #222;
+      color: #fff;
+    }
+
+    #message {
+      margin-top: 16px;
+      padding: 12px;
+      display: none;
+      border-radius: 4px;
+    }
+
+    #message.success {
+      display: block;
+      background: #edf7ed;
+      border: 1px solid #8bc58b;
+    }
+
+    #message.error {
+      display: block;
+      background: #fff1f1;
+      border: 1px solid #d68a8a;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>פניה ללקוח</h1>
+
+    <form id="requestForm">
+      <label for="firstName">שם פרטי</label>
+      <input id="firstName" name="firstName" autocomplete="given-name">
+
+      <label for="lastName">שם משפחה</label>
+      <input id="lastName" name="lastName" autocomplete="family-name">
+
+      <label for="emailAddress">דואר אלקטרוני *</label>
+      <input id="emailAddress" name="emailAddress" type="email" autocomplete="email" required>
+
+      <label for="companyName">שם חברה</label>
+      <input id="companyName" name="companyName" autocomplete="organization">
+
+      <label for="section">מגזר</label>
+      <select id="section" name="section">
+        <option value="">בחר מגזר</option>
+        <option value="1">ביטחוני</option>
+        <option value="2">רשויות מקומיות</option>
+        <option value="3">אחר</option>
+      </select>
+
+      <label for="phoneNumber">מספר טלפון</label>
+      <input id="phoneNumber" name="phoneNumber" autocomplete="tel">
+
+      <label for="description">פרטי הפניה</label>
+      <textarea id="description" name="description"></textarea>
+
+      <button type="submit">שליחה</button>
+    </form>
+
+    <div id="message" role="status"></div>
+  </main>
+
+  <script>
+    const form = document.getElementById("requestForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.className = "";
+      message.style.display = "block";
+      message.textContent = "שולח...";
+
+      const sectionValue = form.section.value;
+      const payload = {
+        firstName: form.firstName.value.trim(),
+        lastName: form.lastName.value.trim(),
+        emailAddress: form.emailAddress.value.trim(),
+        companyName: form.companyName.value.trim(),
+        section: sectionValue ? Number(sectionValue) : null,
+        phoneNumber: form.phoneNumber.value.trim(),
+        description: form.description.value.trim()
+      };
+
+      try {
+        const response = await fetch("/api/customer-requests", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        if (response.ok && result.success) {
+          message.className = "success";
+          message.textContent = "הפניה נשלחה בהצלחה.";
+          form.reset();
+          return;
+        }
+
+        message.className = "error";
+        message.textContent = result.message || "שליחת הפניה נכשלה.";
+      } catch {
+        message.className = "error";
+        message.textContent = "שליחת הפניה נכשלה.";
+      }
+    });
+  </script>
+</body>
+</html>

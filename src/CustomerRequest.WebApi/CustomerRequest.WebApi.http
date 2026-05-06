@@ -1,0 +1,17 @@
+@CustomerRequest.WebApi_HostAddress = http://localhost:5031
+
+POST {{CustomerRequest.WebApi_HostAddress}}/api/customer-requests
+Content-Type: application/json
+Accept: application/json
+
+{
+  "firstName": "ישראל",
+  "lastName": "ישראלי",
+  "emailAddress": "demo@example.com",
+  "companyName": "חברת דמו",
+  "section": 3,
+  "phoneNumber": "0500000000",
+  "description": "פניה לדוגמה מתוך Web2Case"
+}
+
+###
